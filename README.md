@@ -19,7 +19,7 @@
 
 ```bash
 # 构建 CLI
-cd src && go build -o oshind.exe ./cmd/cli/
+go build -o oshind.exe ./cmd/cli/
 
 # 下载文件
 ./oshind.exe dl https://example.com/file.zip
@@ -41,9 +41,9 @@ cd src && go build -o oshind.exe ./cmd/cli/
 
 ```bash
 # 使用 Makefile（推荐）
-cd src && make build          # CLI + FFI
-cd src && make build-cli      # 仅 CLI
-cd src && make build-ffi      # 仅 FFI DLL
+make build          # CLI + FFI
+make build-cli      # 仅 CLI
+make build-ffi      # 仅 FFI DLL
 ```
 
 详见 [构建指南](docs/build-guide.md)。
