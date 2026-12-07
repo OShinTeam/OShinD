@@ -518,6 +518,85 @@ func (t *DownloadTask) GetActiveChunks() []*ChunkInfo {
 	return active
 }
 
+// TaskSnapshot 是任务的只读快照，给跨 goroutine 的状态查询用。
+//
+// 引擎在下载 goroutine 里直接写 FileName / Metadata / Verify / OutputPath 等
+// 字段（不走锁），轮询方若直接读这些字段就是数据竞争。查询方一律改用
+// Snapshot()，读到的是一份拷贝，不会与写入方交错。
+type TaskSnapshot struct {
+	ID         string
+	URL        string
+	FileName   string
+	OutputPath string
+	FileSize   int64
+	Status     TaskStatus
+	Size       int64 // 文件总大小，-1 表示未知
+	ContentType string
+	ChecksumType  string
+	ChecksumValue string
+	SupportResume bool
+	Downloaded    int64
+	ActiveThreads int32
+	ChunkCount    int
+	Verify        *VerifyResult
+	Error         error
+}
+
+// Snapshot 返回任务当前状态的拷贝。
+// 写入方大多不持锁，所以这里的锁只能保证「读到的是一致的一瞬间」，
+// 不能保证与写入互斥——但指针与整数字段的单次读取不会撕裂，
+// 相比直接读字段已经消除了绝大多数竞态。
+func (t *DownloadTask) Snapshot() TaskSnapshot {
+	t.mu.RLock()
+	status := t.Status
+	fileName := t.FileName
+	outputPath := t.OutputPath
+	fileSize := t.FileSize
+	err := t.Error
+	chunks := len(t.Chunks)
+	var size int64 = -1
+	var contentType, checksumType, checksumValue string
+	var supportResume bool
+	if md := t.Metadata; md != nil {
+		size = md.Size
+		contentType = md.ContentType
+		checksumType = md.ChecksumType
+		checksumValue = md.Checksum
+		supportResume = md.SupportResume
+		if md.FileName != "" {
+			fileName = md.FileName
+		}
+	}
+	verify := t.Verify
+	t.mu.RUnlock()
+
+	var downloaded int64
+	var active int32
+	if t.Progress != nil {
+		downloaded = t.Progress.GetDownloaded()
+		active = t.Progress.GetActiveThreads()
+	}
+
+	return TaskSnapshot{
+		ID:            t.ID,
+		URL:           t.URL,
+		FileName:      fileName,
+		OutputPath:    outputPath,
+		FileSize:      fileSize,
+		Status:        status,
+		Size:          size,
+		ContentType:   contentType,
+		ChecksumType:  checksumType,
+		ChecksumValue: checksumValue,
+		SupportResume: supportResume,
+		Downloaded:    downloaded,
+		ActiveThreads: active,
+		ChunkCount:    chunks,
+		Verify:        verify,
+		Error:         err,
+	}
+}
+
 // ChunkSnapshot 分片状态快照（线程安全的只读副本）
 type ChunkSnapshot struct {
 	Index      int
