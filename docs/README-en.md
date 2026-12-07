@@ -19,7 +19,7 @@ Cross-platform multi-threaded downloader supporting HTTP/HTTPS/FTP/SFTP protocol
 
 ```bash
 # Build CLI
-cd src && go build -o oshind ./cmd/cli/
+go build -o oshind ./cmd/cli/
 
 # Download a file
 ./oshind dl https://example.com/file.zip
@@ -41,9 +41,9 @@ cd src && go build -o oshind ./cmd/cli/
 
 ```bash
 # Using Makefile (recommended)
-cd src && make build          # CLI + FFI
-cd src && make build-cli      # CLI only
-cd src && make build-ffi      # FFI DLL only
+make build          # CLI + FFI
+make build-cli      # CLI only
+make build-ffi      # FFI DLL only
 ```
 
 See [Build Guide](build-guide.md) for details.

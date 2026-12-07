@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.11
 // 	protoc        v4.25.6
-// source: pkg/downloader/proto/oshin_state.proto
+// source: oshin_state.proto
 
 package proto
 
@@ -39,7 +39,7 @@ type OShinState struct {
 
 func (x *OShinState) Reset() {
 	*x = OShinState{}
-	mi := &file_pkg_downloader_proto_oshin_state_proto_msgTypes[0]
+	mi := &file_oshin_state_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -51,7 +51,7 @@ func (x *OShinState) String() string {
 func (*OShinState) ProtoMessage() {}
 
 func (x *OShinState) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_downloader_proto_oshin_state_proto_msgTypes[0]
+	mi := &file_oshin_state_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -64,7 +64,7 @@ func (x *OShinState) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OShinState.ProtoReflect.Descriptor instead.
 func (*OShinState) Descriptor() ([]byte, []int) {
-	return file_pkg_downloader_proto_oshin_state_proto_rawDescGZIP(), []int{0}
+	return file_oshin_state_proto_rawDescGZIP(), []int{0}
 }
 
 func (x *OShinState) GetVersion() int32 {
@@ -149,7 +149,7 @@ type Chunk struct {
 
 func (x *Chunk) Reset() {
 	*x = Chunk{}
-	mi := &file_pkg_downloader_proto_oshin_state_proto_msgTypes[1]
+	mi := &file_oshin_state_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -161,7 +161,7 @@ func (x *Chunk) String() string {
 func (*Chunk) ProtoMessage() {}
 
 func (x *Chunk) ProtoReflect() protoreflect.Message {
-	mi := &file_pkg_downloader_proto_oshin_state_proto_msgTypes[1]
+	mi := &file_oshin_state_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -174,7 +174,7 @@ func (x *Chunk) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Chunk.ProtoReflect.Descriptor instead.
 func (*Chunk) Descriptor() ([]byte, []int) {
-	return file_pkg_downloader_proto_oshin_state_proto_rawDescGZIP(), []int{1}
+	return file_oshin_state_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *Chunk) GetId() int32 {
@@ -198,11 +198,11 @@ func (x *Chunk) GetEnd() int64 {
 	return 0
 }
 
-var File_pkg_downloader_proto_oshin_state_proto protoreflect.FileDescriptor
+var File_oshin_state_proto protoreflect.FileDescriptor
 
-const file_pkg_downloader_proto_oshin_state_proto_rawDesc = "" +
+const file_oshin_state_proto_rawDesc = "" +
 	"\n" +
-	"&pkg/downloader/proto/oshin_state.proto\x12\n" +
+	"\x11oshin_state.proto\x12\n" +
 	"downloader\"\x89\x03\n" +
 	"\n" +
 	"OShinState\x12\x18\n" +
@@ -228,24 +228,24 @@ const file_pkg_downloader_proto_oshin_state_proto_rawDesc = "" +
 	"\x03end\x18\x03 \x01(\x03R\x03endB/Z-github.com/mogumc/oshind/pkg/downloader/protob\x06proto3"
 
 var (
-	file_pkg_downloader_proto_oshin_state_proto_rawDescOnce sync.Once
-	file_pkg_downloader_proto_oshin_state_proto_rawDescData []byte
+	file_oshin_state_proto_rawDescOnce sync.Once
+	file_oshin_state_proto_rawDescData []byte
 )
 
-func file_pkg_downloader_proto_oshin_state_proto_rawDescGZIP() []byte {
-	file_pkg_downloader_proto_oshin_state_proto_rawDescOnce.Do(func() {
-		file_pkg_downloader_proto_oshin_state_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_pkg_downloader_proto_oshin_state_proto_rawDesc), len(file_pkg_downloader_proto_oshin_state_proto_rawDesc)))
+func file_oshin_state_proto_rawDescGZIP() []byte {
+	file_oshin_state_proto_rawDescOnce.Do(func() {
+		file_oshin_state_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_oshin_state_proto_rawDesc), len(file_oshin_state_proto_rawDesc)))
 	})
-	return file_pkg_downloader_proto_oshin_state_proto_rawDescData
+	return file_oshin_state_proto_rawDescData
 }
 
-var file_pkg_downloader_proto_oshin_state_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
-var file_pkg_downloader_proto_oshin_state_proto_goTypes = []any{
+var file_oshin_state_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
+var file_oshin_state_proto_goTypes = []any{
 	(*OShinState)(nil), // 0: downloader.OShinState
 	(*Chunk)(nil),      // 1: downloader.Chunk
 	nil,                // 2: downloader.OShinState.HeadersEntry
 }
-var file_pkg_downloader_proto_oshin_state_proto_depIdxs = []int32{
+var file_oshin_state_proto_depIdxs = []int32{
 	1, // 0: downloader.OShinState.chunks:type_name -> downloader.Chunk
 	2, // 1: downloader.OShinState.headers:type_name -> downloader.OShinState.HeadersEntry
 	2, // [2:2] is the sub-list for method output_type
@@ -255,26 +255,26 @@ var file_pkg_downloader_proto_oshin_state_proto_depIdxs = []int32{
 	0, // [0:2] is the sub-list for field type_name
 }
 
-func init() { file_pkg_downloader_proto_oshin_state_proto_init() }
-func file_pkg_downloader_proto_oshin_state_proto_init() {
-	if File_pkg_downloader_proto_oshin_state_proto != nil {
+func init() { file_oshin_state_proto_init() }
+func file_oshin_state_proto_init() {
+	if File_oshin_state_proto != nil {
 		return
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
-			RawDescriptor: unsafe.Slice(unsafe.StringData(file_pkg_downloader_proto_oshin_state_proto_rawDesc), len(file_pkg_downloader_proto_oshin_state_proto_rawDesc)),
+			RawDescriptor: unsafe.Slice(unsafe.StringData(file_oshin_state_proto_rawDesc), len(file_oshin_state_proto_rawDesc)),
 			NumEnums:      0,
 			NumMessages:   3,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
-		GoTypes:           file_pkg_downloader_proto_oshin_state_proto_goTypes,
-		DependencyIndexes: file_pkg_downloader_proto_oshin_state_proto_depIdxs,
-		MessageInfos:      file_pkg_downloader_proto_oshin_state_proto_msgTypes,
+		GoTypes:           file_oshin_state_proto_goTypes,
+		DependencyIndexes: file_oshin_state_proto_depIdxs,
+		MessageInfos:      file_oshin_state_proto_msgTypes,
 	}.Build()
-	File_pkg_downloader_proto_oshin_state_proto = out.File
-	file_pkg_downloader_proto_oshin_state_proto_goTypes = nil
-	file_pkg_downloader_proto_oshin_state_proto_depIdxs = nil
+	File_oshin_state_proto = out.File
+	file_oshin_state_proto_goTypes = nil
+	file_oshin_state_proto_depIdxs = nil
 }

@@ -4,23 +4,22 @@
 
 ```
 OShinD/
-├── src/                        # Go 源码
-│   ├── cmd/
-│   │   ├── cli/main.go         # CLI 入口
-│   │   └── ffi/main.go         # FFI 接口入口
-│   ├── pkg/downloader/
-│   │   ├── engine.go           # 任务调度引擎
-│   │   ├── http.go             # HTTP/HTTPS 下载器 + ProgressReporter
-│   │   ├── ftp.go              # FTP 下载器
-│   │   ├── sftp.go             # SFTP 下载器
-│   │   ├── probe.go            # 服务器探测
-│   │   ├── state.go            # 状态持久化 (Protobuf V1)
-│   │   ├── verifier.go         # 文件校验
-│   │   └── proto/oshin_state.proto
-│   ├── types/types.go          # 核心数据结构
-│   ├── Makefile                # 构建脚本
-│   ├── go.mod
-│   └── go.sum
+├── cmd/
+│   ├── cli/main.go             # CLI 入口
+│   └── ffi/main.go             # FFI 接口入口
+├── pkg/downloader/
+│   ├── engine.go               # 任务调度引擎
+│   ├── http.go                 # HTTP/HTTPS 下载器 + ProgressReporter
+│   ├── ftp.go                  # FTP 下载器
+│   ├── sftp.go                 # SFTP 下载器
+│   ├── probe.go                # 服务器探测
+│   ├── state.go                # 状态持久化 (Protobuf V1)
+│   ├── verifier.go             # 文件校验
+│   └── proto/oshin_state.proto
+├── types/types.go              # 核心数据结构
+├── Makefile                    # 构建脚本
+├── go.mod
+├── go.sum
 ├── docs/                       # 文档
 ├── .github/workflows/          # CI/CD
 ├── README.md

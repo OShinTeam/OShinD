@@ -145,7 +145,7 @@ print('Version:', lib.OShinD_Version().decode())
 
 ```bash
 # Makefile 自动从 git tag 获取版本号
-cd src && make build          # 版本从 git describe --tags 获取
+make build          # 版本从 git describe --tags 获取
 make tag VERSION=1.1.0        # 创建 git tag
 ```
 
